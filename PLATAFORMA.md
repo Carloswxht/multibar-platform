@@ -1,15 +1,14 @@
 # PLATAFORMA · las bases de todo el plan de autonomIA Lab
 
-> **Versión de las bases: 17 (13 dic 2026).** Al empezar una sesión, comparar este número con la copia maestra (`Carloswxht/AutonomIA-Lab`, archivo `PLATAFORMA.md`); si la de aquí es más antigua, avisar a Carlos y copiar la maestra antes de trabajar. Cada cambio en este archivo sube el número.
+> **Versión de las bases: 18 (13 dic 2026).** Al empezar una sesión, comparar este número con la copia maestra (`https://raw.githubusercontent.com/Carloswxht/AutonomIA-Lab/main/PLATAFORMA.md`); si la de aquí es más antigua, copiarse la maestra como dice «Cómo se actualiza este archivo» antes de trabajar. Cada cambio en este archivo sube el número.
 >
-> **Archivo común a todos los repositorios de autonomIA Lab.** Es idéntico en cada uno (`AutonomIA-Lab`, `multibar-platform`, `gymbro`, `SueloPro`, `Sueloslagiralda-web` y los que vengan). La **copia maestra** está en el repositorio `AutonomIA-Lab`. Si cambias algo aquí, cópialo igual en todos los repositorios y avisa a Carlos. Lo propio de cada producto va en el `CLAUDE.md` de su repositorio, no aquí.
+> **Archivo común a todos los repositorios de autonomIA Lab.** Es idéntico en cada uno (`AutonomIA-Lab`, `multibar-platform`, `gymbro`, `SueloPro`, `Sueloslagiralda-web`, `Turnos` y los que vengan). La **copia maestra** está en el repositorio `AutonomIA-Lab` y solo se cambia allí; cada repositorio se copia la maestra él mismo. Lo propio de cada producto va en el `CLAUDE.md` de su repositorio, no aquí.
 
-## Cómo se actualiza este archivo (para que todos los repositorios tengan lo mismo)
-1. **Solo se cambia la copia maestra, desde la sesión de `autonomialab`.** Si otra sesión decide algo que afecta a todos, no toca su copia: lo apunta en su `CLAUDE.md` y le dice a Carlos «hay que llevarlo a las bases desde `autonomialab`».
-2. Al cambiarla se sube el **número de versión** de arriba.
-3. Esa sesión añade los demás repositorios (`add_repo`) y deja la **misma copia** en cada uno, con un PR por repositorio; Carlos los fusiona.
-4. **Red de seguridad:** toda sesión, al empezar, compara su versión con la maestra y avisa si la suya es más vieja.
-5. **Cuando haya 5 o más repositorios:** poner en `autonomialab` una GitHub Action que, al cambiar `PLATAFORMA.md` en `main`, abra sola un PR con la copia en todos los repositorios del registro (necesita una llave de GitHub que crea Carlos una vez, con pasos guiados, guardada como secreto del repositorio).
+## Cómo se actualiza este archivo (cada repositorio se copia la maestra él mismo; decisión de Carlos, 13 dic)
+1. **Solo se cambia la copia maestra, desde la sesión de `autonomialab`**, y al cambiarla se sube el **número de versión** de arriba. Si otra sesión decide algo que afecta a todos, no toca su copia: lo apunta en su `CLAUDE.md` («Para llevar a las bases») y le dice a Carlos «hay que llevarlo a las bases desde `autonomialab`».
+2. **Toda sesión, al empezar, lee la maestra** (solo leer; el repositorio `AutonomIA-Lab` es público: `https://raw.githubusercontent.com/Carloswxht/AutonomIA-Lab/main/PLATAFORMA.md`, sin `add_repo`) y compara la versión con la suya.
+3. **Si la maestra es más nueva, la sesión se la copia en su propio repositorio**, idéntica (misma huella md5), en una rama con su PR, y se lo dice a Carlos en una línea al principio de la respuesta («Hay bases nuevas (vN): copiadas en el PR …. ¿Lo fusiono?»). Si la nueva versión le pide algo a su producto, lo apunta en sus pendientes en ese mismo PR. Luego sigue con lo que pidió Carlos.
+4. **La sesión de `autonomialab` no toca los demás repositorios** para esto: cambia la maestra y nada más; cada uno se actualiza solo la próxima vez que se abra su sesión.
 
 ## Quién es Carlos y cómo se trabaja con él (en todos los repositorios)
 - **autonomIA Lab** es la empresa de Carlos: vende aplicaciones a medida como servicio con cuota mensual (alojamiento, base, dominio, mantenimiento y soporte incluidos). Primer producto: **MultiBar** (cartas digitales y pedidos para bares; piloto: La Mar de Gambas, en marcha). Después vendrán otros productos (gimnasios, soldadura…), cada uno pensado para su mercado.
@@ -21,7 +20,7 @@
 - Debe verse y funcionar igual en iPhone (Safari) y Android (Chrome); probar a 390 px con capturas antes de entregar. Cada entrega con número de versión visible.
 - Lo que pida un cliente se añade como **opción para todos, apagada por defecto**. No borrar nada: lo antiguo se mueve a una carpeta de archivo.
 - **No tocar** otros proyectos de Carlos (Supabase: «Suelos la Giralda» (base antigua parada, de respaldo: sus datos ya están en la carpeta `suelos`), «War300» (pausado el 19 oct, de reserva: sus datos ya están en la carpeta `gymbro`), «autonomIA Lab antiguo» (base de la otra sesión del 11 oct, pausada; sus datos pasarán a la carpeta `autonomialab`); El Recreo, otro cliente con su propio repositorio y base).
-- Al terminar cada sesión: actualizar el `CLAUDE.md` del repositorio (y este archivo si cambian las bases, en todos los repositorios).
+- Al terminar cada sesión: actualizar el `CLAUDE.md` del repositorio (y, solo desde `autonomialab`, la copia maestra de este archivo si cambian las bases).
 
 ## Decisiones del 18 oct (Carlos: «ok a todo»)
 - **Base única: `autonomialab-db`** (Supabase, ref `dorunbacwnkwdatfscri`). Lo que hay en «autonomIA Lab antiguo» (ref `dafmorfftnucsxcsafop`, pausado; tablas de la SaaS hechas el 11 oct: organizaciones, perfiles, miembros, módulos, solicitudes de acceso) se pasará a la carpeta `autonomialab` / `comun` de `autonomialab-db`, y luego ese proyecto se pausa para siempre.
@@ -72,7 +71,7 @@
 
 ## Decisiones del 6 dic (Carlos): SueloPro, y cómo se registra un producto nuevo
 - **Nuevo producto: SueloPro** (empresas de suelos: presupuestos con PDF, obras, agenda, cobros y gastos, fotos de obra, equipo y roles, y el simulador del suelo con foto). Repositorio `Carloswxht/SueloPro`, dirección `suelos.autonomialab.es`, carpeta `suelos`, sufijo `_suelos`. Nace del panel de **Suelos La Giralda** (el negocio de Carlos), su primer cliente; la web pública de La Giralda (`sueloslagiralda.es`, repositorio `Carloswxht/Sueloslagiralda-web`) es un servicio aparte, no el producto. Precio aún sin decidir.
-- **Registrar un producto nuevo es un solo encargo** (paso 8 del alta): cuando el producto ya funciona, su sesión deja en su `CLAUDE.md` el apartado «Para llevar a las bases» con la fila del registro y la ficha para la web (nombre, para quién, una frase de qué hace, dirección, precio si lo hay), y Carlos le dice a la sesión de `autonomialab`: «registra el producto X». Esa sesión lee el repositorio del producto y lo hace todo de una vez: fila del registro y versión nueva de estas bases en todos los repositorios, y el producto en la web (`Pruébalas ahora`, `/servicios/` y «Tus aplicaciones» de los dueños).
+- **Registrar un producto nuevo es un solo encargo** (paso 8 del alta): cuando el producto ya funciona, su sesión deja en su `CLAUDE.md` el apartado «Para llevar a las bases» con la fila del registro y la ficha para la web (nombre, para quién, una frase de qué hace, dirección, precio si lo hay), y Carlos le dice a la sesión de `autonomialab`: «registra el producto X». Esa sesión lee el repositorio del producto (solo leer) y lo hace todo de una vez: fila del registro y versión nueva de estas bases (cada repositorio se la copia solo), y el producto en la web (`Pruébalas ahora`, `/servicios/` y «Tus aplicaciones» de los dueños).
 - Un correo de la app de un negocio nunca es además miembro «normal» de la web (un correo = una cuenta). Para dar la web a otra persona del negocio, con otro correo.
 
 ## Decisiones del 13 dic (Carlos): cada cliente abre la app con su imagen, y mirar antes cómo lo hacen los demás
@@ -84,6 +83,11 @@
   5. El correo de crear o cambiar contraseña (`resetPasswordForEmail`, `redirectTo`) lleva al enlace de ese negocio, para que la persona llegue a la app con su imagen. El subdominio del producto debe estar en las Redirect URLs de Supabase (`https://<subdominio>/**`).
   6. Además de la página, la app guarda en el móvil la última imagen usada, para abrir rápido.
 - **Regla 2 · Antes de diseñar algo que ya tiene otro producto** (alta de negocios, entrar, correos, enlaces, roles…), la sesión mira primero en la base, **solo leyendo**, cómo lo hacen los demás (funciones públicas con su sufijo y sus permisos) y sigue la misma estructura. Si no la sigue, lo dice y espera el «sí» de Carlos. Nunca cambia funciones ni carpetas de otro producto.
+- **Regla 3 · Todos ven a todos, pero cada uno solo cambia lo suyo** (Carlos: «que solo MultiBar trabaje en MultiBar, que solo Turnos trabaje en Turnos»):
+  1. **GitHub:** cada sesión cambia solo su propio repositorio. Los de otros productos se añaden **solo para leer** (`add_repo` con acceso `read`), nunca con `push`; nada de ramas, PR ni fusiones en un repositorio ajeno.
+  2. **Base:** cada sesión cambia solo su carpeta y sus funciones (las de su sufijo). De las demás carpetas y funciones, solo lee. `comun`, `privado` y las funciones comunes las cambia solo la sesión de `autonomialab`.
+  3. Si hace falta algo de otro producto, no se hace: se escribe el encargo y Carlos lo lleva a la sesión de ese producto.
+  4. Hoy es una regla, no un candado (la herramienta de Supabase y el acceso a GitHub abren todo). **Antes del primer cliente de pago:** valorar candados de verdad (un usuario de la base por producto que solo pueda cambiar su carpeta, y `main` protegido en cada repositorio).
 
 ## Repositorios, dominios y sesiones
 - `Carloswxht/multibar-platform` → MultiBar, `https://carta.autonomialab.es` (GitHub Pages).
@@ -126,7 +130,7 @@
 6. Subdominio en DonDominio (CNAME `nombre` → `carloswxht.github.io`) y GitHub Pages con dominio propio y HTTPS; añadir `https://<subdominio>/**` a las Redirect URLs de Supabase.
 7. Desde su sesión: `public.marca_correo_<tipo>` (correos con la imagen de cada negocio) y `public.es_dueno_<tipo>` (el dueño entra en la web), como dicen las «Decisiones del 23–24 oct» y del 24–25 oct.
    - **Y además (13 dic),** desde su sesión, como dicen las «Decisiones del 13 dic»: antes de diseñar, mirar (solo leer) cómo lo hacen los demás productos; `public.marca_publica_<tipo>(p_slug)` (anon, solo nombre, color y logo; vacío si no existe o está de baja), enlaces con el slug a la app y al panel con la imagen antes de entrar, «Copiar enlaces» en la ficha de cada negocio de su `/plataforma/` y el correo de contraseña al enlace del negocio.
-8. **Registrarlo:** la sesión del producto deja en su `CLAUDE.md` «Para llevar a las bases» (fila del registro y ficha para la web) y Carlos dice en la sesión de `autonomialab`: «registra el producto X». Esa sesión añade la fila al registro, sube la versión de este archivo, lo copia a **todos** los repositorios (un PR en cada uno) y pone el producto en la web.
+8. **Registrarlo:** la sesión del producto deja en su `CLAUDE.md` «Para llevar a las bases» (fila del registro y ficha para la web) y Carlos dice en la sesión de `autonomialab`: «registra el producto X». Esa sesión lee el repositorio del producto (solo leer), añade la fila al registro, sube la versión de este archivo y pone el producto en la web; cada repositorio se copia las bases nuevas al empezar su próxima sesión.
 9. Desde entonces se trabaja en **su propia sesión** de Claude Code.
 
 ## La base de datos compartida
