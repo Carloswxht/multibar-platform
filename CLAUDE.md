@@ -81,6 +81,7 @@ Arquitectura (una base, carpetas `comun` / `multibar` / `autonomialab`, reglas),
 7. Otros tipos de negocio (gimnasios…): opinión dada a Carlos el 12 oct: primero hostelería; más adelante un "tipo de negocio" por cliente que active sus funciones.
    - **Decidido (16–17 oct):** ver «Arquitectura» en `PLATAFORMA.md`.
 8. **Modelo de venta (14 oct):** MultiBar se vende como servicio con cuota mensual (alojamiento, base, dominio de la plataforma, mantenimiento y soporte incluidos); no se vende hosting ni una copia de la aplicación. Un bar con hosting propio sería una instalación aparte a medida. **Borrador de contrato de servicio + anexo de encargo del tratamiento (RGPD art. 28)** preparado y guardado en la rama `borrador-contrato` (`negocio/contrato-servicio-BORRADOR.md`): **no fusionarlo a `main`** (GitHub Pages lo publicaría). Entregárselo a Carlos solo cuando lo pida, para que lo revise un asesor.
+9. **Bases v17 (13 dic), «cada cliente abre la app con su imagen»:** falta «Copiar enlaces» (carta y panel) en la ficha de cada bar de `/plataforma/`. `carta_bar_multibar` se queda como está.
 
 ## Reglas de trabajo (siempre)
 - Responder en español. Carlos dicta por voz: interpretar la intención, no el literal.

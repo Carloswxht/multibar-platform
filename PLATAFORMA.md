@@ -1,6 +1,6 @@
 # PLATAFORMA · las bases de todo el plan de autonomIA Lab
 
-> **Versión de las bases: 16 (6 dic 2026).** Al empezar una sesión, comparar este número con la copia maestra (`Carloswxht/AutonomIA-Lab`, archivo `PLATAFORMA.md`); si la de aquí es más antigua, avisar a Carlos y copiar la maestra antes de trabajar. Cada cambio en este archivo sube el número.
+> **Versión de las bases: 17 (13 dic 2026).** Al empezar una sesión, comparar este número con la copia maestra (`Carloswxht/AutonomIA-Lab`, archivo `PLATAFORMA.md`); si la de aquí es más antigua, avisar a Carlos y copiar la maestra antes de trabajar. Cada cambio en este archivo sube el número.
 >
 > **Archivo común a todos los repositorios de autonomIA Lab.** Es idéntico en cada uno (`AutonomIA-Lab`, `multibar-platform`, `gymbro`, `SueloPro`, `Sueloslagiralda-web` y los que vengan). La **copia maestra** está en el repositorio `AutonomIA-Lab`. Si cambias algo aquí, cópialo igual en todos los repositorios y avisa a Carlos. Lo propio de cada producto va en el `CLAUDE.md` de su repositorio, no aquí.
 
@@ -75,6 +75,16 @@
 - **Registrar un producto nuevo es un solo encargo** (paso 8 del alta): cuando el producto ya funciona, su sesión deja en su `CLAUDE.md` el apartado «Para llevar a las bases» con la fila del registro y la ficha para la web (nombre, para quién, una frase de qué hace, dirección, precio si lo hay), y Carlos le dice a la sesión de `autonomialab`: «registra el producto X». Esa sesión lee el repositorio del producto y lo hace todo de una vez: fila del registro y versión nueva de estas bases en todos los repositorios, y el producto en la web (`Pruébalas ahora`, `/servicios/` y «Tus aplicaciones» de los dueños).
 - Un correo de la app de un negocio nunca es además miembro «normal» de la web (un correo = una cuenta). Para dar la web a otra persona del negocio, con otro correo.
 
+## Decisiones del 13 dic (Carlos): cada cliente abre la app con su imagen, y mirar antes cómo lo hacen los demás
+- **Regla 1 · Cada cliente abre la app con su imagen, antes de entrar:**
+  1. Cada negocio tiene su enlace con su slug (p. ej. `https://turnos.autonomialab.es/?e=timon` para la app y `/panel/?e=timon` para el panel del dueño). Los productos que ya usan otro parámetro lo mantienen (`?bar=` en MultiBar, `?g=` en Gymbro, `?empresa=` en SueloPro).
+  2. Una función pública (anon) recibe el slug y devuelve **solo la imagen del negocio**: el nombre que se ve en la app, el color y el logo (solo `https`). Nada más: ni personas, ni correos, ni datos internos. Si el slug no existe o el negocio está de baja, devuelve vacío, siempre con la misma forma (sin errores que digan si existe o no). Los productos nuevos la llaman `public.marca_publica_<tipo>(p_slug)`. Los que ya tienen una la mantienen tal cual (`carta_bar_multibar`, `negocio_gymbro` y `logo_gymbro`, `empresa_publica_suelos`; esta última da además los datos legales que su página legal debe publicar por ley): no se cambian para no romperlos.
+  3. Con el enlace, la pantalla de entrar ya muestra el nombre, el color y el logo del cliente; sin enlace, la entrada genérica del producto. **Al entrar manda la cuenta:** la base solo deja a la cuenta en su propio negocio aunque haya usado el enlace de otro, y la app pasa a mostrar la imagen del negocio de la cuenta, no la del enlace.
+  4. El panel de plataforma de cada producto tiene en la ficha de cada negocio un botón **«Copiar enlaces»** (app y panel).
+  5. El correo de crear o cambiar contraseña (`resetPasswordForEmail`, `redirectTo`) lleva al enlace de ese negocio, para que la persona llegue a la app con su imagen. El subdominio del producto debe estar en las Redirect URLs de Supabase (`https://<subdominio>/**`).
+  6. Además de la página, la app guarda en el móvil la última imagen usada, para abrir rápido.
+- **Regla 2 · Antes de diseñar algo que ya tiene otro producto** (alta de negocios, entrar, correos, enlaces, roles…), la sesión mira primero en la base, **solo leyendo**, cómo lo hacen los demás (funciones públicas con su sufijo y sus permisos) y sigue la misma estructura. Si no la sigue, lo dice y espera el «sí» de Carlos. Nunca cambia funciones ni carpetas de otro producto.
+
 ## Repositorios, dominios y sesiones
 - `Carloswxht/multibar-platform` → MultiBar, `https://carta.autonomialab.es` (GitHub Pages).
 - `Carloswxht/gymbro` (antes `war300`, renombrado por Carlos el 19 oct) → Gymbro, `https://gymbro.autonomialab.es` (GitHub Pages).
@@ -115,6 +125,7 @@
 5. Darle de alta en `comun` como producto contratable (cuando exista `comun.productos_contratados`).
 6. Subdominio en DonDominio (CNAME `nombre` → `carloswxht.github.io`) y GitHub Pages con dominio propio y HTTPS; añadir `https://<subdominio>/**` a las Redirect URLs de Supabase.
 7. Desde su sesión: `public.marca_correo_<tipo>` (correos con la imagen de cada negocio) y `public.es_dueno_<tipo>` (el dueño entra en la web), como dicen las «Decisiones del 23–24 oct» y del 24–25 oct.
+   - **Y además (13 dic),** desde su sesión, como dicen las «Decisiones del 13 dic»: antes de diseñar, mirar (solo leer) cómo lo hacen los demás productos; `public.marca_publica_<tipo>(p_slug)` (anon, solo nombre, color y logo; vacío si no existe o está de baja), enlaces con el slug a la app y al panel con la imagen antes de entrar, «Copiar enlaces» en la ficha de cada negocio de su `/plataforma/` y el correo de contraseña al enlace del negocio.
 8. **Registrarlo:** la sesión del producto deja en su `CLAUDE.md` «Para llevar a las bases» (fila del registro y ficha para la web) y Carlos dice en la sesión de `autonomialab`: «registra el producto X». Esa sesión añade la fila al registro, sube la versión de este archivo, lo copia a **todos** los repositorios (un PR en cada uno) y pone el producto en la web.
 9. Desde entonces se trabaja en **su propia sesión** de Claude Code.
 
